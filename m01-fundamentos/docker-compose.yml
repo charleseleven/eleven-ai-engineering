@@ -1,0 +1,26 @@
+services:
+  sql2025:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: sql2025
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-SuaSenhaForte!2026}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql2025-data:/var/opt/mssql
+
+  # Opcional: só para embeddings (bge-m3). O chat roda no Groq.
+  # Se preferir o app nativo do Ollama (mais rápido em CPU), não suba este serviço.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    profiles: ["ollama"]
+
+volumes:
+  sql2025-data:
+  ollama-data:
