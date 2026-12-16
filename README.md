@@ -37,6 +37,7 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 |---|---|---|
 | 0 | Ambiente: Groq (chat), Ollama `bge-m3` (embeddings) e SQL Server 2025 | [lab-0](lab-0/jornada-engenharia-ia/) |
 | 1 | Similaridade de cosseno: C# × SQL Server e embeddings reais em português | [lab-1](lab-1/) |
+| 2 | Token Lab: custo em tokens PT × EN (o200k_base) em conversa, jurídico, código, JSON e emojis | [lab-2](lab-2/) |
 
 ## Pré-requisitos
 
