@@ -9,8 +9,6 @@ obj/
 *.pdf
 *.docx
 
-# lab-0 tem repositório git próprio
-lab-0/
 
 # Segredos
 .env
