@@ -1,0 +1,18 @@
+# Build / IDE
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+
+# Material do curso (não versionar)
+*.pdf
+*.docx
+
+# lab-0 tem repositório git próprio
+lab-0/
+
+# Segredos
+.env
+*.env
+appsettings.*.local.json

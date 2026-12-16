@@ -1,0 +1,45 @@
+# Eleven AI Engineering
+
+Laboratórios da **Pós-graduação em Engenharia de IA (Coders University)**: um lab por módulo,
+em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais via **Ollama**.
+
+## Stack
+
+| Função | Tecnologia |
+|---|---|
+| Linguagem | C# / .NET 10 |
+| Abstração de IA | `Microsoft.Extensions.AI` |
+| Embeddings | Ollama + `bge-m3` (1024 dim, multilíngue) via `OllamaSharp` |
+| Chat | Groq (`openai/gpt-oss-120b`) |
+| Banco vetorial | SQL Server 2025 (`VECTOR`, `VECTOR_DISTANCE`) |
+| Matemática vetorial | `System.Numerics.Tensors` (`TensorPrimitives`) |
+
+## Módulos da pós
+
+| # | Módulo |
+|---|---|
+| 01 | Fundamentos de IA moderna |
+| 02 | Prompt engineering |
+| 03 | Sistemas de IA do zero |
+| 04 | Engenharia de software com IA |
+| 05 | Machine learning do zero |
+| 06 | Agentes e multiagentes |
+| 07 | Product engineering |
+| 08 | Automação e workflows |
+| 09 | Sistemas RAG |
+| 10 | DevOps, operação e evals |
+| 11 | Governança e riscos |
+| 12 | Capstone |
+
+## Labs
+
+| Lab | Tema | Pasta |
+|---|---|---|
+| 1 | Similaridade de cosseno: C# × SQL Server e embeddings reais em português | [lab-1](lab-1/) |
+
+## Pré-requisitos
+
+```bash
+dotnet --version        # .NET 10+
+ollama pull bge-m3      # Ollama em http://localhost:11434
+```
