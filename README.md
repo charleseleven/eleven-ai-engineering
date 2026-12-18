@@ -13,6 +13,7 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | Chat | Groq (`openai/gpt-oss-120b`, `gpt-oss-20b`) e Ollama (`llama3.2`) |
 | Banco vetorial | SQL Server 2025 (`VECTOR`, `VECTOR_DISTANCE`) |
 | Matemática vetorial | `System.Numerics.Tensors` (`TensorPrimitives`) |
+| Acesso a dados | `Dapper` + `Microsoft.Data.SqlClient` |
 
 ## Módulos da pós
 
@@ -39,6 +40,7 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | 1 | Similaridade de cosseno: C# × SQL Server e embeddings reais em português | [lab-1](lab-1/) |
 | 2 | Token Lab: custo em tokens PT × EN (o200k_base) em conversa, jurídico, código, JSON e emojis | [lab-2](lab-2/) |
 | 3 | Temperature Playground: Temperature × TopP no llama3.2 (Ollama) e gpt-oss (Groq) com o mesmo `IChatClient` | [lab-3](lab-3/) |
+| 4 | Model Bench: TTFT (p50/p95), tokens/s e custo de llama3.2 local × gpt-oss 20B/120B (Groq), gravados no SQL Server | [lab-4](lab-4/) |
 
 ## Pré-requisitos
 
