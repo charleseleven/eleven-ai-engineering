@@ -1,0 +1,34 @@
+# CI mínimo (Lab 5): build + testes da API .NET e build do Nuxt a cada push na main.
+# O enunciado usa `dotnet build m01-fundamentos`; aqui a pasta do lab é lab-5 (com Lab5.slnx).
+trigger: [ main ]
+
+pool: { vmImage: ubuntu-latest }
+
+variables:
+  solution: lab-5/Lab5.slnx
+
+steps:
+  - task: UseDotNet@2
+    inputs: { version: '10.x' }
+    displayName: .NET 10 SDK
+
+  - script: dotnet build $(solution) --configuration Release
+    displayName: Build
+
+  - script: dotnet test $(solution) --configuration Release --no-build --logger trx --results-directory $(Agent.TempDirectory)/tests
+    displayName: Tests
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '$(Agent.TempDirectory)/tests/*.trx'
+    displayName: Publicar resultados dos testes
+
+  - task: NodeTool@0
+    inputs: { versionSpec: '24.x' }
+    displayName: Node 24
+
+  - script: npm ci && npm run build
+    workingDirectory: lab-5/web
+    displayName: Build do Nuxt

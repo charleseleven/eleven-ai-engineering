@@ -14,6 +14,8 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | Banco vetorial | SQL Server 2025 (`VECTOR`, `VECTOR_DISTANCE`) |
 | Matemática vetorial | `System.Numerics.Tensors` (`TensorPrimitives`) |
 | Acesso a dados | `Dapper` + `Microsoft.Data.SqlClient` |
+| Front-end | Nuxt 4 + Tailwind CSS v4 (`vue-echarts` para gráficos) |
+| CI | Azure Pipelines ([azure-pipelines.yml](azure-pipelines.yml)) |
 
 ## Módulos da pós
 
@@ -41,6 +43,7 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | 2 | Token Lab: custo em tokens PT × EN (o200k_base) em conversa, jurídico, código, JSON e emojis | [lab-2](lab-2/) |
 | 3 | Temperature Playground: Temperature × TopP no llama3.2 (Ollama) e gpt-oss (Groq) com o mesmo `IChatClient` | [lab-3](lab-3/) |
 | 4 | Model Bench: TTFT (p50/p95), tokens/s e custo de llama3.2 local × gpt-oss 20B/120B (Groq), gravados no SQL Server | [lab-4](lab-4/) |
+| 5 | Painel Nuxt + Tailwind do Model Bench (API mínima .NET, gráfico de TTFT p50/p95) e CI no Azure Pipelines | [lab-5](lab-5/) |
 
 ## Pré-requisitos
 
