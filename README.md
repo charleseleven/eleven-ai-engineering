@@ -50,6 +50,7 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | Projeto | Tema | Pasta |
 |---|---|---|
 | M01-A | AI Capability Assessment: recomendação de adoção de IA para uma empresa fictícia, com medição de triagem, modelo financeiro e ADR | [projeto-a](projeto-a/) |
+| M01-B | LLM Cost Calculator: custo mensal por caso de uso em cada modelo, com cache, latência medida no Lab 4 e exportação em CSV (.NET + Nuxt) | [projeto-b](projeto-b/) |
 
 ## Pré-requisitos
 
