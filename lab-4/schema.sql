@@ -40,13 +40,13 @@ CREATE INDEX IX_LlmCalls_Model_Created ON dbo.LlmCalls (ModelId, CreatedAt)
   INCLUDE (TtftMs, TokensPerSec, CostUsd);
 GO
 
--- Catálogo. Preços Groq em US$ por 1M tokens (console.groq.com, dez/2026: confira antes de usar).
+-- Catálogo. Preços Groq em US$ por 1M tokens (páginas dos modelos em console.groq.com, conferidos em 29/12/2026: confira antes de usar).
 -- Modelo local: custo de API zero (o custo real é hardware + energia).
 MERGE dbo.ModelCatalog AS t
 USING (VALUES
   (N'Ollama', N'llama3.2',            0.0000, 0.0000, 131072, 1),
-  (N'Groq',   N'openai/gpt-oss-20b',  0.0750, 0.3000, 131072, 0),
-  (N'Groq',   N'openai/gpt-oss-120b', 0.1500, 0.6000, 131072, 0)
+  (N'Groq',   N'openai/gpt-oss-20b',  0.1700, 0.3600, 131072, 0),
+  (N'Groq',   N'openai/gpt-oss-120b', 0.3300, 0.7100, 131072, 0)
 ) AS s (Provider, ModelName, InP, OutP, Ctx, IsLocal)
 ON t.Provider = s.Provider AND t.ModelName = s.ModelName
 WHEN MATCHED THEN UPDATE SET InputPricePer1M = s.InP, OutputPricePer1M = s.OutP,

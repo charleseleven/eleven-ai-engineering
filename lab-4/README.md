@@ -46,12 +46,14 @@ sqlcmd -S .\SQLEXPRESS -E -C -i relatorio.sql
    | Provider | Modelo | US$/1M in | US$/1M out | Local |
    |---|---|---:|---:|:---:|
    | Ollama | `llama3.2` (3.2B, Q4_K_M) | 0 | 0 | ✔ |
-   | Groq | `openai/gpt-oss-20b` | 0,075 | 0,30 | |
-   | Groq | `openai/gpt-oss-120b` | 0,15 | 0,60 | |
+   | Groq | `openai/gpt-oss-20b` | 0,17 | 0,36 | |
+   | Groq | `openai/gpt-oss-120b` | 0,33 | 0,71 | |
 
-   Preços do Groq conforme [console.groq.com](https://console.groq.com/docs/models) em dez/2026. Encontrei também
-   tabelas antigas com valores maiores, então confira antes de usar. O modelo local tem custo de API zero, mas o
-   custo real é hardware e energia.
+   Preços do Groq conferidos em 29/12/2026 nas páginas do
+   [20B](https://console.groq.com/docs/model/openai/gpt-oss-20b) e do
+   [120B](https://console.groq.com/docs/model/openai/gpt-oss-120b). Eles mudam: confira antes de usar e rode o
+   `schema.sql` de novo para atualizar o catálogo. O modelo local tem custo de API zero, mas o custo real é
+   hardware e energia.
 
 2. **Medição com streaming** ([ModelBench.cs](ModelBench.cs)): o código do enunciado, com quatro acréscimos:
    - **Fallback de tokens (nota 1):** se o provedor não mandar `UsageContent`, conto com o `o200k_base` do Lab 2.
@@ -85,7 +87,7 @@ Máquina: notebook, llama3.2 rodando **83% CPU / 17% GPU** (saída do `ollama ps
 
 ### Percentis
 
-| Provider | Modelo | TTFT p50 | TTFT p95 | Total p50 | tok/s p50 | Custo / chamada |
+| Provider | Modelo | TTFT p50 | TTFT p95 | Total p50 | tok/s p50 | Custo / chamada ¹ |
 |---|---|---:|---:|---:|---:|---:|
 | Ollama | llama3.2 | **149 ms** | 245 ms | 19.779 ms | 8,0 | US$ 0 |
 | Groq | gpt-oss-20b | 316 ms | 3.682 ms ⚠ | **490 ms** | **938** | US$ 0,000055 |
@@ -95,7 +97,7 @@ Máquina: notebook, llama3.2 rodando **83% CPU / 17% GPU** (saída do `ollama ps
 
 ### Relatório do enunciado (médias)
 
-| Provider | Modelo | Runs | TTFT médio | tok/s médio | Custo total (10 runs) |
+| Provider | Modelo | Runs | TTFT médio | tok/s médio | Custo total (10 runs) ¹ |
 |---|---|---:|---:|---:|---:|
 | Ollama | llama3.2 | 10 | 169 ms | 7,8 | US$ 0,000000 |
 | Groq | gpt-oss-20b | 10 | 917 ms | 834 | US$ 0,000547 |
@@ -103,6 +105,17 @@ Máquina: notebook, llama3.2 rodando **83% CPU / 17% GPU** (saída do `ollama ps
 
 A **média** do TTFT do Groq (917 ms) é três vezes o p50 (316 ms) por causa de **uma** chamada lenta. Esse é o
 motivo de o enunciado pedir percentis: média esconde cauda.
+
+### Custo aos preços atuais
+
+¹ Os custos das duas tabelas acima são os gravados em `LlmCalls` na medição de 17/12/2026, com o catálogo anterior
+(20B: 0,075 / 0,30; 120B: 0,15 / 0,60). O custo é calculado no `INSERT`, então atualizar o catálogo só afeta chamadas
+novas. Os mesmos tokens aos preços de 29/12/2026:
+
+| Modelo | Tokens in / out (10 runs) | Custo gravado | Custo atual | Por chamada | Variação |
+|---|---:|---:|---:|---:|---:|
+| gpt-oss-20b | 830 / 1.615 | US$ 0,000547 | US$ 0,000723 | US$ 0,000072 | +32% |
+| gpt-oss-120b | 830 / 1.731 | US$ 0,001163 | US$ 0,001503 | US$ 0,000150 | +29% |
 
 ### Cold start
 
@@ -143,11 +156,11 @@ do prefixo, por isso o TTFT local aquecido é tão baixo (~150 ms).
 2. **Throughput: o Groq ganha por duas ordens de grandeza.** 938 tok/s (20B) contra 8 tok/s (3B local): **~117×**.
    Por isso a resposta inteira leva **0,5 s no Groq e 20 s local**, mesmo com o local começando antes. Para o
    usuário, o tempo total pesa mais que o TTFT em respostas acima de umas poucas frases.
-3. **Modelo maior, mais lento e mais caro:** o 120B gera na metade da velocidade do 20B (468 × 938 tok/s) e custa o
-   dobro por token. As respostas tiveram tamanho parecido (~750 caracteres). A qualidade não foi avaliada aqui (isso
+3. **Modelo maior, mais lento e mais caro:** o 120B gera na metade da velocidade do 20B (468 × 938 tok/s) e custa
+   quase o dobro por token. As respostas tiveram tamanho parecido (~750 caracteres). A qualidade não foi avaliada aqui (isso
    é assunto de evals), mas para uma explicação curta o 20B parece suficiente.
 4. **Custo é irrisório por chamada e relevante em escala.** Com esse prompt, 1 milhão de chamadas custaria
-   **~US$ 55 (20B)** ou **~US$ 116 (120B)**. O local tem custo de API zero, mas, com 8 tok/s, 1 milhão de chamadas
+   **~US$ 72 (20B)** ou **~US$ 150 (120B)** aos preços atuais. O local tem custo de API zero, mas, com 8 tok/s, 1 milhão de chamadas
    levaria ~230 dias de máquina dedicada.
 5. **O que eu escolheria:** gpt-oss-20b no Groq para respostas ao usuário (rápido e barato), llama3.2 local para
    dados sensíveis, offline ou testes sem custo, e o 120B só onde um eval mostrar ganho de qualidade que pague o 2×.
