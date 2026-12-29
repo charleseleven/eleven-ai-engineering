@@ -45,6 +45,12 @@ em **.NET 10 / C#**, com **SQL Server 2025** (tipo `VECTOR`) e modelos locais vi
 | 4 | Model Bench: TTFT (p50/p95), tokens/s e custo de llama3.2 local × gpt-oss 20B/120B (Groq), gravados no SQL Server | [lab-4](lab-4/) |
 | 5 | Painel Nuxt + Tailwind do Model Bench (API mínima .NET, gráfico de TTFT p50/p95) e CI no Azure Pipelines | [lab-5](lab-5/) |
 
+## Projetos
+
+| Projeto | Tema | Pasta |
+|---|---|---|
+| M01-A | AI Capability Assessment: recomendação de adoção de IA para uma empresa fictícia, com medição de triagem, modelo financeiro e ADR | [projeto-a](projeto-a/) |
+
 ## Pré-requisitos
 
 ```bash

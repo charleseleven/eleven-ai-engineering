@@ -8,6 +8,8 @@ obj/
 # Material do curso (não versionar)
 *.pdf
 *.docx
+# Exceção: entregável próprio
+!projeto-a/ai-capability-assessment.pdf
 
 
 # Segredos
